@@ -1,0 +1,98 @@
+src/calendar.js
+  s_60f97a8d88cd03::t_ac0109104924a9 1-33
+src/style.css
+  s_60f97a8d88cd03::t_9f6bbda1d23d80 1-152
+tools/single.js
+  s_60f97a8d88cd03::t_cc8cb7a5d17f9e 1,3,12
+  s_60f97a8d88cd03::t_1feeed7040218c 26-34,41-42
+  s_60f97a8d88cd03::t_49f7733b72c1b4 36-40,53,59-62
+  s_60f97a8d88cd03::t_aa560c3d93e7b1 2,4-11,13-25,35,43-52,54-58,63-67
+src/main.js
+  s_60f97a8d88cd03::t_81aac7ea83c4d0 1-5
+src/save.js
+  s_60f97a8d88cd03::t_a9ac0a5eba8f4b 11-13,28-31,40,45,48-49,51
+  s_60f97a8d88cd03::t_c24f54ef680a21 1-10,14-27,32-39,41-44,46-47,50,52-53
+src/components/Ending.vue
+  s_60f97a8d88cd03::t_d3e94197b02572 102
+  s_60f97a8d88cd03::t_4dc64e5162204c 1-101,103-157
+index.html
+  s_60f97a8d88cd03::t_bfaf85b3a6d0ec 1-27
+src/components/Play.vue
+  s_60f97a8d88cd03::t_a8bf4d631b6a94 1-46,48-97,99-144,154-271,273-330,332-343,345-454,456-457,459-507,510-530
+  s_60f97a8d88cd03::t_0dc1687731d328 47,98,145-153,272,331,344,455,458
+  s_60f97a8d88cd03::t_be0291fdbf8522 508-509
+手机打开.command
+  s_60f97a8d88cd03::t_cc8cb7a5d17f9e 85
+  s_60f97a8d88cd03::t_47b94633539331 1-84,86-100
+src/components/Face.vue
+  s_60f97a8d88cd03::t_22381519ac9057 1-59
+src/components/Cover.vue
+  s_60f97a8d88cd03::t_aaf6b0d52dd998 1-13,16-24,26-28,34-70,78-84,88-89,91,93,95-112
+  s_60f97a8d88cd03::t_0521115492d2f6 29-33,85-87
+  s_60f97a8d88cd03::t_0ae078b7c5e4b2 14-15,25,71-77
+  s_60f97a8d88cd03::t_2fcaa455b24e9b 90,92,94
+tools/icons.js
+  s_60f97a8d88cd03::t_8c9e6cd27e7e7b 1-24,26-44
+  s_60f97a8d88cd03::t_f2f3c49b260f65 25
+src/App.vue
+  s_60f97a8d88cd03::t_2026fb594ea069 1-65,68-75,78,80-83,85-87,89,91-193,195-247,252-285
+  s_60f97a8d88cd03::t_2fcaa455b24e9b 248-250
+  s_60f97a8d88cd03::t_0ae078b7c5e4b2 66-67,76-77,79,84,88,90,194
+.gitignore
+  s_60f97a8d88cd03::t_55df05cbd32c4d 5
+package.json
+  s_60f97a8d88cd03::t_be0291fdbf8522 14-17
+vite.config.js
+  s_60f97a8d88cd03::t_f096f9122b8593 9-10
+  s_60f97a8d88cd03::t_80f45bb18db7c7 1-8,11-14
+src/days/index.js
+  s_60f97a8d88cd03::t_a37b29f649be8c 7-10,12
+  s_60f97a8d88cd03::t_74c2d1eed227a1 1-6,11
+src/components/Days.vue
+  s_60f97a8d88cd03::t_f7861259e1d9ee 112,135-136,142,154
+  s_60f97a8d88cd03::t_2fcaa455b24e9b 123,173,186
+  s_60f97a8d88cd03::t_125bf3a188f50c 1-111,113-122,124-134,137-141,143-153,155-172,174-185,187-197
+public/manifest.webmanifest
+  s_60f97a8d88cd03::t_b78381348c9dfd 1-17
+README.md
+  s_60f97a8d88cd03::t_f610dd5309c33b 1-7,12-13,17,19-25,27-49
+  s_60f97a8d88cd03::t_cc8cb7a5d17f9e 8-11,14-16
+  s_60f97a8d88cd03::t_f096f9122b8593 18,26
+src/game.js
+  s_60f97a8d88cd03::t_a85c9ee7aa1dbb 1-98
+src/components/Meters.vue
+  s_60f97a8d88cd03::t_96cabb5d72a700 105-108
+  s_60f97a8d88cd03::t_88b2c6a1f3644c 1-104,109
+src/components/Lines.vue
+  s_60f97a8d88cd03::t_f0826cceb7d6c6 1-28
+src/days/cat.json
+  s_60f97a8d88cd03::t_75f1b6d0a4099c 1-545
+src/days/desk.json
+  s_60f97a8d88cd03::t_c1df15d52f8754 1-648
+src/days/ghost.json
+  s_60f97a8d88cd03::t_4e536719cd2c79 1-541
+src/days/lift.json
+  s_60f97a8d88cd03::t_b49b9f0ecad3ad 1-511
+src/days/lord.json
+  s_60f97a8d88cd03::t_67e41df745f0f5 1-564
+src/days/ming.json
+  s_60f97a8d88cd03::t_31bae543becc25 1-588
+src/days/tomato.json
+  s_60f97a8d88cd03::t_761af39f6ffa52 1-565
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.57-trip",
+  "base_commit_sha": "2f925be4497b62d45dfa3aef29fa1973ac2163cd",
+  "prompts": {},
+  "sessions": {
+    "s_60f97a8d88cd03": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c67983b-ee2b-4e54-9013-db8884fbe5ff",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Flora <alexye0602@gmail.com>"
+    }
+  }
+}
