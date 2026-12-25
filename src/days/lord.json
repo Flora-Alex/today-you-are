@@ -1,0 +1,564 @@
+{
+ "id": "lord",
+ "echo": [
+  "fixed"
+ ],
+ "name": "孙悟空的房东",
+ "meters": [
+  {
+   "key": "rent",
+   "name": "房租",
+   "color": "#e8c14d",
+   "low": {
+    "why": "房租没了",
+    "end": "他说先欠着，过五百年一起结。你算了算利息，答应了。"
+   },
+   "high": {
+    "why": "房租太多",
+    "end": "他给了你一屋子金子。第二天早上，全变回了猴毛。"
+   },
+   "win": "今天收到了一整个月的房租，外加一根猴毛，算利息。"
+  },
+  {
+   "key": "house",
+   "name": "房子",
+   "color": "#dd9a6c",
+   "low": {
+    "why": "房子没了",
+    "end": "房子只剩一扇门。你每天出门，还是会把它锁上。"
+   },
+   "high": {
+    "why": "房子太好",
+    "end": "他用仙法把房子修好了。修得太好，第二天它自己飞走了。"
+   },
+   "win": "房子还在。给孙悟空当房东，这就算满分。"
+  },
+  {
+   "key": "street",
+   "name": "邻居",
+   "color": "#93c9a4",
+   "low": {
+    "why": "邻居翻脸",
+    "end": "邻居写了联名信。第一个签名的是玉帝，他说他在天上也睡不着。"
+   },
+   "high": {
+    "why": "邻居太熟",
+    "end": "邻居们都拜他当了师父。现在整条街都在翻跟头。"
+   },
+   "win": "下雨的时候，他帮整条街收了衣服。再没有人提搬家的事。"
+  },
+  {
+   "key": "guts",
+   "name": "胆子",
+   "color": "#e98b8b",
+   "low": {
+    "why": "胆子没了",
+    "end": "你搬去乡下，招了个安静的租客。姑娘姓白，不喝雄黄酒。"
+   },
+   "high": {
+    "why": "胆子太大",
+    "end": "你上天去找玉帝报销房顶。守门的问：你也是猴？"
+   },
+   "win": "你当着他的面念了合同第七条：不许养马。他看了你很久。"
+  }
+ ],
+ "face": "<path d=\"M12 72 Q8 26 55 24 Q102 26 98 72 Q96 100 84 100 H26 Q14 100 12 72Z\" fill=\"#5b3f36\"/><path d=\"M34 118 V104 H76 V118Z\" fill=\"#e3b48c\"/><ellipse cx=\"55\" cy=\"72\" rx=\"37\" ry=\"40\" fill=\"#f0c6a0\"/><path d=\"M19 64 Q24 32 55 33 Q86 32 91 64 Q76 48 55 48 Q34 48 19 64Z\" fill=\"#5b3f36\"/><g transform=\"rotate(-42 22 32)\"><rect x=\"10\" y=\"23\" width=\"24\" height=\"18\" rx=\"7\" fill=\"#f08fa8\"/><path d=\"M17 23 v18 M27 23 v18\" stroke=\"#c9607c\" stroke-width=\"2.500\"/></g><g transform=\"rotate(-12 43 16)\"><rect x=\"31\" y=\"7\" width=\"24\" height=\"18\" rx=\"7\" fill=\"#f08fa8\"/><path d=\"M38 7 v18 M48 7 v18\" stroke=\"#c9607c\" stroke-width=\"2.500\"/></g><g transform=\"rotate(12 67 16)\"><rect x=\"55\" y=\"7\" width=\"24\" height=\"18\" rx=\"7\" fill=\"#f08fa8\"/><path d=\"M62 7 v18 M72 7 v18\" stroke=\"#c9607c\" stroke-width=\"2.500\"/></g><g transform=\"rotate(42 88 32)\"><rect x=\"76\" y=\"23\" width=\"24\" height=\"18\" rx=\"7\" fill=\"#f08fa8\"/><path d=\"M83 23 v18 M93 23 v18\" stroke=\"#c9607c\" stroke-width=\"2.500\"/></g><circle cx=\"38\" cy=\"70\" r=\"13\" fill=\"#fffaf2\" stroke=\"#2d2320\" stroke-width=\"3\"/><circle cx=\"72\" cy=\"70\" r=\"13\" fill=\"#fffaf2\" stroke=\"#2d2320\" stroke-width=\"3\"/><path d=\"M51 69 Q55 66 59 69\" stroke=\"#2d2320\" stroke-width=\"3\" fill=\"none\"/><path d=\"M27 54 Q37 50 47 55 M63 53 Q73 46 84 51\" stroke=\"#5b3f36\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M47 98 Q56 93 66 97\" stroke=\"#a5523f\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M53 80 q2 5 6 4\" stroke=\"#cf9a70\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>",
+ "eyes": {
+  "at": [
+   [
+    38,
+    71
+   ],
+   [
+    72,
+    71
+   ]
+  ],
+  "rx": 4.5,
+  "ry": 5.5,
+  "color": "#2d2320"
+ },
+ "cards": [
+  [
+   {
+    "t": "06:00",
+    "sky": [
+     "#f6c9a8",
+     "#8fb3d9"
+    ],
+    "art": "hole",
+    "q": "天亮了。房顶多了一个洞，是个翻跟头的形状。",
+    "L": {
+     "label": "上去敲门",
+     "fx": {
+      "guts": 11,
+      "house": -9
+     },
+     "say": "他说他从来不走门。门是给客人用的。"
+    },
+    "R": {
+     "label": "就当是天窗",
+     "fx": {
+      "rent": 18,
+      "house": -12
+     },
+     "say": "你把房租涨了两百，理由写的是：带天窗。",
+     "set": "window"
+    }
+   }
+  ],
+  [
+   {
+    "t": "07:30",
+    "sky": [
+     "#fbe3b5",
+     "#a9d3ea"
+    ],
+    "art": "hair",
+    "q": "下水道又堵了。你掏出来一大团猴毛。",
+    "L": {
+     "label": "吹一口试试",
+     "fx": {
+      "guts": 9,
+      "street": -24
+     },
+     "say": "现在你有三十个房客，还是只收到一份房租。",
+     "set": "clones"
+    },
+    "R": {
+     "label": "扔进垃圾桶",
+     "fx": {
+      "house": 24,
+      "guts": -11
+     },
+     "say": "垃圾桶翻了个跟头，自己走了。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "09:00",
+    "sky": [
+     "#fdf0cf",
+     "#9fd0ee"
+    ],
+    "art": "ear",
+    "q": "你来收房租。他说等一下，开始掏耳朵。",
+    "L": {
+     "label": "等他掏",
+     "fx": {
+      "rent": 15,
+      "guts": -21
+     },
+     "say": "掏出来一根棍子。他说不是这个，接着掏。"
+    },
+    "R": {
+     "label": "说不着急",
+     "fx": {
+      "rent": -14,
+      "street": 13
+     },
+     "say": "他一高兴，请整条街吃桃子。桃子是谁的，他没说。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "10:30",
+    "sky": [
+     "#fdf0cf",
+     "#9fd0ee"
+    ],
+    "art": "army",
+    "q": "门口来了十万个人找他。领头的，手里托着一座塔。",
+    "L": {
+     "label": "让他们登记",
+     "fx": {
+      "guts": 12,
+      "street": -21
+     },
+     "say": "登记到傍晚，才写到第四百个。有些人先回去了。",
+     "set": "queue"
+    },
+    "R": {
+     "label": "说他不在家",
+     "fx": {
+      "house": -22,
+      "street": 22
+     },
+     "say": "楼上正好打了个喷嚏。瓦掉了一排。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "lift.broke",
+    "same": true,
+    "t": "12:00",
+    "sky": [
+     "#fff3d6",
+     "#8cc7ee"
+    ],
+    "art": "pig",
+    "q": "电梯昨天坏了。他师弟爬了十五层上来，说只吃一口就走。",
+    "L": {
+     "label": "添双筷子",
+     "fx": {
+      "rent": -10,
+      "street": 12
+     },
+     "say": "他说话算话，就一口。锅没了。"
+    },
+    "R": {
+     "label": "说家里没米了",
+     "fx": {
+      "rent": 7,
+      "guts": -13
+     },
+     "say": "他闻了闻，走到你藏米的地方，站住了。"
+    }
+   },
+   {
+    "if": "lift.fine",
+    "same": true,
+    "t": "12:00",
+    "sky": [
+     "#fff3d6",
+     "#8cc7ee"
+    ],
+    "art": "pig",
+    "q": "他师弟坐电梯来的，电梯到现在还在喘。他说只吃一口就走。",
+    "L": {
+     "label": "添双筷子",
+     "fx": {
+      "rent": -10,
+      "street": 12
+     },
+     "say": "他说话算话，就一口。锅没了。"
+    },
+    "R": {
+     "label": "说家里没米了",
+     "fx": {
+      "rent": 7,
+      "guts": -13
+     },
+     "say": "他闻了闻，走到你藏米的地方，站住了。"
+    }
+   },
+   {
+    "t": "12:00",
+    "sky": [
+     "#fff3d6",
+     "#8cc7ee"
+    ],
+    "art": "pig",
+    "q": "他师弟来串门，说只吃一口就走。",
+    "L": {
+     "label": "添双筷子",
+     "fx": {
+      "rent": -10,
+      "street": 12
+     },
+     "say": "他说话算话，就一口。锅没了。"
+    },
+    "R": {
+     "label": "说家里没米了",
+     "fx": {
+      "rent": 7,
+      "guts": -13
+     },
+     "say": "他闻了闻，走到你藏米的地方，站住了。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "14:00",
+    "sky": [
+     "#fdebc4",
+     "#86bfe6"
+    ],
+    "art": "stick",
+    "q": "他问你，棍子能不能先放在院子里。",
+    "L": {
+     "label": "放吧",
+     "fx": {
+      "house": -17,
+      "street": 6
+     },
+     "say": "一万三千五百斤。院子里多了一口井，水还挺甜。",
+     "set": "well"
+    },
+    "R": {
+     "label": "收费，按斤算",
+     "fx": {
+      "guts": 16,
+      "house": 22
+     },
+     "say": "一万三千五百斤。他看了看账单，又塞回耳朵里了。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "15:30",
+    "sky": [
+     "#fbdca4",
+     "#7fb2dc"
+    ],
+    "art": "chair",
+    "q": "客厅里多了一把椅子。你记得自己只有三把。",
+    "L": {
+     "label": "坐上去",
+     "fx": {
+      "guts": 12,
+      "rent": -15
+     },
+     "say": "椅子叹了口气。"
+    },
+    "R": {
+     "label": "说起房租的事",
+     "fx": {
+      "rent": 15,
+      "house": -4
+     },
+     "say": "椅子悄悄往门口挪了一步。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "clones",
+    "t": "17:00",
+    "sky": [
+     "#f7b787",
+     "#7f9ccb"
+    ],
+    "art": "queue",
+    "q": "三十个他在楼道里排队洗澡，热水只够一个人用。",
+    "L": {
+     "label": "按人头收水费",
+     "fx": {
+      "street": 13,
+      "rent": -17
+     },
+     "say": "唰的一下，只剩一个了。"
+    },
+    "R": {
+     "label": "再烧一锅",
+     "fx": {
+      "rent": -15,
+      "guts": 11
+     },
+     "say": "你烧到半夜。洗完的每一个，都给你留了一根毛。"
+    }
+   },
+   {
+    "t": "17:00",
+    "sky": [
+     "#f7b787",
+     "#7f9ccb"
+    ],
+    "art": "bins",
+    "q": "那只垃圾桶回来了，身后还跟着两只。",
+    "L": {
+     "label": "都收下",
+     "fx": {
+      "house": 14,
+      "guts": -21
+     },
+     "say": "现在倒垃圾，得先问它们饿不饿。"
+    },
+    "R": {
+     "label": "请它们走",
+     "fx": {
+      "street": 17,
+      "house": -7
+     },
+     "say": "它们一路翻着跟头走的。整条街都在鼓掌。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "well",
+    "t": "18:30",
+    "sky": [
+     "#f7a072",
+     "#6f7fb8"
+    ],
+    "art": "well",
+    "q": "邻居们提着桶，在你院子里排起了队。",
+    "L": {
+     "label": "随便打",
+     "fx": {
+      "street": 9,
+      "rent": -24
+     },
+     "say": "老太太塞给你两个鸡蛋，说这猴子租得好。"
+    },
+    "R": {
+     "label": "一桶收一块",
+     "fx": {
+      "rent": 13,
+      "guts": -11
+     },
+     "say": "收到第九桶，井里冒出来一个龙王，问谁批准的。"
+    }
+   },
+   {
+    "t": "18:30",
+    "sky": [
+     "#f7a072",
+     "#6f7fb8"
+    ],
+    "art": "sulk",
+    "q": "他蹲在房顶上生闷气，说要回花果山。",
+    "L": {
+     "label": "把押金退给他",
+     "fx": {
+      "rent": -8,
+      "street": 7
+     },
+     "say": "押金是一个桃子。他啃完，又不走了。"
+    },
+    "R": {
+     "label": "送送他",
+     "fx": {
+      "guts": 8,
+      "house": -11
+     },
+     "say": "一个跟头，他走了。两秒后又回来了，忘了拿被子。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "window",
+    "t": "21:00",
+    "sky": [
+     "#5f6a9a",
+     "#262f55"
+    ],
+    "night": true,
+    "art": "rain",
+    "q": "下雨了。你收过钱的那个天窗，开始漏水。",
+    "L": {
+     "label": "搬梯子去补",
+     "fx": {
+      "house": 17,
+      "guts": -8
+     },
+     "say": "他拔了根毛，变成你，替你去补。补得比你好。",
+     "set": "fixed"
+    },
+    "R": {
+     "label": "让他想办法",
+     "fx": {
+      "guts": 11,
+      "street": -24
+     },
+     "say": "他冲天上喊了一声，雨停了。全省的雨都停了。"
+    }
+   },
+   {
+    "t": "21:00",
+    "sky": [
+     "#8a6a8c",
+     "#3a3560"
+    ],
+    "night": true,
+    "art": "monk",
+    "q": "他师父来了，在楼上念经。他抱着头满地打滚。",
+    "L": {
+     "label": "请师父小点声",
+     "fx": {
+      "house": 11,
+      "street": -24
+     },
+     "say": "师父说好，然后讲了一个时辰，为什么要小点声。"
+    },
+    "R": {
+     "label": "隔着门跟着学",
+     "fx": {
+      "guts": 18,
+      "house": -10
+     },
+     "say": "你小声念了一句。楼上“哎哟”了一声。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "queue",
+    "t": "23:00",
+    "sky": [
+     "#4a5288",
+     "#1d2547"
+    ],
+    "night": true,
+    "art": "left",
+    "q": "十万个人里还剩一个没走。他小声问：还有空房吗？",
+    "L": {
+     "label": "租给他",
+     "fx": {
+      "rent": 17,
+      "guts": -8
+     },
+     "say": "他交了一年的房租，条件是别告诉上面。"
+    },
+    "R": {
+     "label": "说没有了",
+     "fx": {
+      "guts": 8,
+      "rent": -17
+     },
+     "say": "他点点头，飞走了。飞得很慢，还回头看了一眼。"
+    }
+   },
+   {
+    "t": "23:00",
+    "sky": [
+     "#4a5288",
+     "#1d2547"
+    ],
+    "night": true,
+    "art": "knock",
+    "q": "半夜有人敲门。是他。他头一回走门。",
+    "L": {
+     "label": "请他进来坐",
+     "fx": {
+      "guts": 18,
+      "rent": -7
+     },
+     "say": "他说睡不着。以前压在山底下，安静惯了。"
+    },
+    "R": {
+     "label": "隔着门问",
+     "fx": {
+      "house": 8,
+      "guts": -8
+     },
+     "say": "他说没什么事，就是想试试敲门。"
+    }
+   }
+  ]
+ ],
+ "art": {
+  "hole": "<rect width=\"260\" height=\"160\" fill=\"#cfa678\"/><path d=\"M0 32 H260 M0 64 H260 M0 96 H260 M0 128 H260\" stroke=\"#b98d5e\" stroke-width=\"3\"/><path d=\"M70 0 V32 M180 32 V64 M50 64 V96 M210 96 V128 M110 128 V160\" stroke=\"#b98d5e\" stroke-width=\"3\"/><g transform=\"translate(134 80) scale(1.12)\"><ellipse rx=\"33\" ry=\"26\" fill=\"#8f683f\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"23\" fill=\"#8f683f\"/><circle cx=\"-47\" cy=\"13\" r=\"12\" fill=\"#8f683f\"/><circle cx=\"-20\" cy=\"37\" r=\"12\" fill=\"#8f683f\"/><g stroke=\"#8f683f\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"23\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"23\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"24\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"24\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"18\"/></g></g><g transform=\"translate(134 80) scale(1.12)\"><ellipse rx=\"27\" ry=\"20\" fill=\"#a9dcf5\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"17\" fill=\"#a9dcf5\"/><circle cx=\"-47\" cy=\"13\" r=\"6\" fill=\"#a9dcf5\"/><circle cx=\"-20\" cy=\"37\" r=\"6\" fill=\"#a9dcf5\"/><g stroke=\"#a9dcf5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"11\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"11\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"12\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"12\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"6\"/></g></g><path d=\"M46 34 l-20 -14 M40 118 l-22 14 M214 36 l20 -14 M216 124 l22 14 M130 10 v-8\" stroke=\"#8f683f\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
+  "hair": "<rect width=\"260\" height=\"160\" fill=\"#d7e8ea\"/><path d=\"M0 40 H260 M0 80 H260 M0 120 H260 M52 0 V160 M104 0 V160 M156 0 V160 M208 0 V160\" stroke=\"#c2d8db\" stroke-width=\"3\"/><ellipse cx=\"130\" cy=\"146\" rx=\"92\" ry=\"20\" fill=\"#fdfdfb\"/><ellipse cx=\"130\" cy=\"144\" rx=\"34\" ry=\"9\" fill=\"#5c6675\"/><g class=\"a-shake\"><path d=\"M114 44 Q84 78 82 118 Q92 112 96 128 Q104 118 108 142 Q118 126 122 148 Q130 130 138 148 Q142 126 152 142 Q156 118 164 128 Q168 112 178 118 Q176 78 146 44Z\" fill=\"#b9783f\"/><path d=\"M116 58 Q100 86 98 116 M124 60 Q114 92 116 130 M131 60 Q130 96 131 134 M138 60 Q148 92 146 130 M145 58 Q162 86 162 114\" stroke=\"#e0ab6e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M130 -6 V30\" stroke=\"#8fb59a\" stroke-width=\"30\"/><path d=\"M116 26 v24 M126 28 v28 M136 28 v28 M146 26 v24\" stroke=\"#f4cda8\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"112\" y=\"18\" width=\"37\" height=\"18\" rx=\"8\" fill=\"#f4cda8\"/>",
+  "ear": "<rect width=\"260\" height=\"160\" fill=\"#f3dfc0\"/><path d=\"M58 160 Q62 128 116 126 Q170 128 174 160Z\" fill=\"#f6d365\"/><g transform=\"translate(116 82) scale(2.25)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><circle cx=\"-8.5\" cy=\"-3\" r=\"3\" fill=\"#2d2320\"/><circle cx=\"5.5\" cy=\"-3\" r=\"3\" fill=\"#2d2320\"/><path d=\"M-4 11 Q3 7 7 10\" stroke=\"#2d2320\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M160 160 L222 136 L188 90\" stroke=\"#f6d365\" stroke-width=\"24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"a-shake\"><circle cx=\"186\" cy=\"88\" r=\"14\" fill=\"#a8693a\"/><path d=\"M182 86 L170 82\" stroke=\"#a8693a\" stroke-width=\"9\" stroke-linecap=\"round\"/></g>",
+  "army": "<rect width=\"260\" height=\"160\" fill=\"#b9def2\"/><g transform=\"translate(36 24) scale(1)\" fill=\"#fdfdfb\"><circle cx=\"-20\" cy=\"0\" r=\"13\"/><circle r=\"19\"/><circle cx=\"22\" cy=\"2\" r=\"14\"/><rect x=\"-33\" y=\"0\" width=\"69\" height=\"15\" rx=\"7\"/></g><g transform=\"translate(214 18) scale(0.9)\" fill=\"#fdfdfb\"><circle cx=\"-20\" cy=\"0\" r=\"13\"/><circle r=\"19\"/><circle cx=\"22\" cy=\"2\" r=\"14\"/><rect x=\"-33\" y=\"0\" width=\"69\" height=\"15\" rx=\"7\"/></g><path d=\"M35 20 V84\" stroke=\"#8a6a4c\" stroke-width=\"3\"/><path d=\"M35 10 l5 12 h-10z\" fill=\"#dfe7ed\"/><g transform=\"translate(20 60) scale(0.82)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M67 20 V84\" stroke=\"#8a6a4c\" stroke-width=\"3\"/><path d=\"M67 10 l5 12 h-10z\" fill=\"#dfe7ed\"/><g transform=\"translate(52 60) scale(0.82)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M99 20 V84\" stroke=\"#8a6a4c\" stroke-width=\"3\"/><path d=\"M99 10 l5 12 h-10z\" fill=\"#dfe7ed\"/><g transform=\"translate(84 60) scale(0.82)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M255 20 V84\" stroke=\"#8a6a4c\" stroke-width=\"3\"/><path d=\"M255 10 l5 12 h-10z\" fill=\"#dfe7ed\"/><g transform=\"translate(240 60) scale(0.82)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M-11 134 v-16 q0 -11 17 -11 q17 0 17 11 v16z\" fill=\"#6f8fa8\"/><g transform=\"translate(6 96) scale(0.95)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M21 134 v-16 q0 -11 17 -11 q17 0 17 11 v16z\" fill=\"#6f8fa8\"/><g transform=\"translate(38 96) scale(0.95)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M53 134 v-16 q0 -11 17 -11 q17 0 17 11 v16z\" fill=\"#6f8fa8\"/><g transform=\"translate(70 96) scale(0.95)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M233 134 v-16 q0 -11 17 -11 q17 0 17 11 v16z\" fill=\"#6f8fa8\"/><g transform=\"translate(250 96) scale(0.95)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><rect y=\"126\" width=\"260\" height=\"34\" fill=\"#cbb089\"/><path d=\"M92 160 V138 Q92 112 124 112 Q156 112 156 138 V160Z\" fill=\"#d1493f\"/><path d=\"M146 134 L190 122\" stroke=\"#d1493f\" stroke-width=\"16\" stroke-linecap=\"round\"/><rect x=\"170\" y=\"110\" width=\"46\" height=\"11\" rx=\"5\" fill=\"#f4cda8\"/><g fill=\"#8a5c38\"><path d=\"M178 98 h30 v13 h-30z M181 77 h24 v12 h-24z M184 57 h18 v11 h-18z\"/></g><g fill=\"#c8483f\"><path d=\"M168 100 L178 88 H208 L218 100Z\"/><path d=\"M172 79 L182 67 H204 L214 79Z\"/><path d=\"M176 59 L193 38 L210 59Z\"/></g><path d=\"M193 38 V28\" stroke=\"#f4c430\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"translate(124 88) scale(1.45)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-6\" cy=\"3\" r=\"2.2\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"3\" r=\"2.2\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-9 9 Q0 34 9 9 Q0 14 -9 9Z\" fill=\"#3a2f2a\"/></g>",
+  "pig": "<rect width=\"260\" height=\"160\" fill=\"#f7e0c4\"/><path d=\"M214 160 L226 34\" stroke=\"#8a5c38\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M196 34 L252 40\" stroke=\"#7d8b9b\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M200 36 l-3 18 M214 38 l-3 18 M228 39 l-3 18 M244 41 l-3 18\" stroke=\"#7d8b9b\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M42 160 Q44 122 112 120 Q180 122 182 160Z\" fill=\"#4a4f5e\"/><path d=\"M70 62 Q34 50 30 88 Q50 98 74 84Z M154 62 Q190 50 194 88 Q174 98 150 84Z\" fill=\"#e59c8c\"/><circle cx=\"112\" cy=\"80\" r=\"47\" fill=\"#f4bcac\"/><path d=\"M66 66 Q70 28 112 28 Q154 28 158 66 Q112 48 66 66Z\" fill=\"#3a3a48\"/><path d=\"M66 66 Q112 48 158 66\" stroke=\"#f4c430\" stroke-width=\"6\" fill=\"none\"/><circle cx=\"92\" cy=\"76\" r=\"4\" fill=\"#2d2320\"/><circle cx=\"132\" cy=\"76\" r=\"4\" fill=\"#2d2320\"/><ellipse cx=\"112\" cy=\"96\" rx=\"22\" ry=\"15\" fill=\"#e59c8c\"/><ellipse cx=\"104\" cy=\"96\" rx=\"4\" ry=\"6\" fill=\"#a85c50\"/><ellipse cx=\"120\" cy=\"96\" rx=\"4\" ry=\"6\" fill=\"#a85c50\"/><path d=\"M96 116 Q112 124 128 116\" stroke=\"#a85c50\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M76 138 H148 Q146 160 112 160 Q78 160 76 138Z\" fill=\"#fdfdfb\"/><path d=\"M76 138 H148\" stroke=\"#6b9bb5\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+  "stick": "<rect width=\"260\" height=\"160\" fill=\"#cfe4cf\"/><rect y=\"40\" width=\"260\" height=\"62\" fill=\"#efe3cd\"/><path d=\"M0 40 H260\" stroke=\"#7a8794\" stroke-width=\"12\"/><rect y=\"102\" width=\"260\" height=\"58\" fill=\"#c9ad82\"/><path d=\"M130 138 L96 128 L70 140 M136 140 L176 130 L206 144 M130 144 L112 160 M142 144 L158 160\" stroke=\"#8a6a4c\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"134\" cy=\"142\" rx=\"30\" ry=\"8\" fill=\"#8a6a4c\"/><rect x=\"118\" y=\"-6\" width=\"32\" height=\"150\" fill=\"#c8483f\"/><rect x=\"124\" y=\"-6\" width=\"7\" height=\"150\" fill=\"#e0776b\"/><rect x=\"113\" y=\"112\" width=\"42\" height=\"32\" rx=\"5\" fill=\"#f4c430\"/><path d=\"M113 122 h42 M113 134 h42\" stroke=\"#c99a1c\" stroke-width=\"3\"/><g transform=\"translate(40 128)\"><path d=\"M-11 -12 H11 L8 8 H-8Z\" fill=\"#d98f5f\"/><path d=\"M0 -12 V-24 M0 -18 q-9 -2 -9 -10 M0 -18 q9 -2 9 -10\" stroke=\"#5f9a6a\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/></g>",
+  "chair": "<rect width=\"260\" height=\"160\" fill=\"#e6e0ef\"/><rect y=\"122\" width=\"260\" height=\"38\" fill=\"#c9ad82\"/><g transform=\"translate(38 0)\"><rect x=\"-21\" y=\"56\" width=\"42\" height=\"46\" rx=\"9\" fill=\"#8a5c38\"/><rect x=\"-12\" y=\"66\" width=\"24\" height=\"26\" rx=\"5\" fill=\"#c49467\"/><rect x=\"-24\" y=\"100\" width=\"48\" height=\"12\" rx=\"5\" fill=\"#8a5c38\"/><path d=\"M-19 112 V142 M19 112 V142\" stroke=\"#8a5c38\" stroke-width=\"7\" stroke-linecap=\"round\"/></g><g transform=\"translate(98 0)\"><rect x=\"-21\" y=\"56\" width=\"42\" height=\"46\" rx=\"9\" fill=\"#8a5c38\"/><rect x=\"-12\" y=\"66\" width=\"24\" height=\"26\" rx=\"5\" fill=\"#c49467\"/><rect x=\"-24\" y=\"100\" width=\"48\" height=\"12\" rx=\"5\" fill=\"#8a5c38\"/><path d=\"M-19 112 V142 M19 112 V142\" stroke=\"#8a5c38\" stroke-width=\"7\" stroke-linecap=\"round\"/></g><g transform=\"translate(160 0)\"><path d=\"M20 96 Q50 104 46 76 Q44 62 56 62\" stroke=\"#a8693a\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"-21\" cy=\"58\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"21\" cy=\"58\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-21\" cy=\"58\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"21\" cy=\"58\" r=\"4\" fill=\"#f7d3ae\"/><path d=\"M-20 54 Q0 44 20 54\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"-21\" y=\"56\" width=\"42\" height=\"46\" rx=\"9\" fill=\"#a8693a\"/><rect x=\"-12\" y=\"66\" width=\"24\" height=\"26\" rx=\"5\" fill=\"#f7d3ae\"/><rect x=\"-24\" y=\"100\" width=\"48\" height=\"12\" rx=\"5\" fill=\"#a8693a\"/><path d=\"M-19 112 V142 M19 112 V142\" stroke=\"#a8693a\" stroke-width=\"7\" stroke-linecap=\"round\"/></g><g transform=\"translate(230 0)\"><rect x=\"-21\" y=\"56\" width=\"42\" height=\"46\" rx=\"9\" fill=\"#8a5c38\"/><rect x=\"-12\" y=\"66\" width=\"24\" height=\"26\" rx=\"5\" fill=\"#c49467\"/><rect x=\"-24\" y=\"100\" width=\"48\" height=\"12\" rx=\"5\" fill=\"#8a5c38\"/><path d=\"M-19 112 V142 M19 112 V142\" stroke=\"#8a5c38\" stroke-width=\"7\" stroke-linecap=\"round\"/></g>",
+  "queue": "<rect width=\"260\" height=\"160\" fill=\"#cfe0ea\"/><rect y=\"122\" width=\"260\" height=\"38\" fill=\"#a9bcc9\"/><rect x=\"206\" y=\"20\" width=\"54\" height=\"104\" fill=\"#8fb0c4\"/><rect x=\"214\" y=\"28\" width=\"46\" height=\"96\" fill=\"#eef6fa\"/><g class=\"a-bob\"><circle cx=\"222\" cy=\"22\" r=\"12\" fill=\"#fdfdfb\"/><circle cx=\"238\" cy=\"14\" r=\"14\" fill=\"#fdfdfb\"/><circle cx=\"206\" cy=\"12\" r=\"9\" fill=\"#fdfdfb\"/></g><g transform=\"translate(26 158) scale(1.02)\"><path d=\"M16 -8 Q44 -6 40 -30 Q38 -42 48 -44\" stroke=\"#a8693a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-18 0 V-24 Q-18 -38 0 -38 Q18 -38 18 -24 V0Z\" fill=\"#f6d365\"/><path d=\"M-20 0 L-17 -14 H17 L20 0Z\" fill=\"#e08a3c\"/><path d=\"M-10 -14 l2 8 M0 -14 l1 9 M10 -14 l-1 8\" stroke=\"#7a3d14\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><path d=\"M-16 -34 Q0 -22 16 -34 L13 -26 Q0 -16 -13 -26Z\" fill=\"#d1493f\"/></g><g transform=\"translate(26 100.88) scale(1.02)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><circle cx=\"-8\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><path d=\"M-5 9 Q0 14 5 9\" stroke=\"#2d2320\" stroke-width=\"2.200\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M5 67 q21 -16 42 0 l3 13 q-24 -13 -48 0z\" fill=\"#fdfdfb\"/><g transform=\"translate(76 158) scale(1.02)\"><path d=\"M16 -8 Q44 -6 40 -30 Q38 -42 48 -44\" stroke=\"#a8693a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-18 0 V-24 Q-18 -38 0 -38 Q18 -38 18 -24 V0Z\" fill=\"#f6d365\"/><path d=\"M-20 0 L-17 -14 H17 L20 0Z\" fill=\"#e08a3c\"/><path d=\"M-10 -14 l2 8 M0 -14 l1 9 M10 -14 l-1 8\" stroke=\"#7a3d14\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><path d=\"M-16 -34 Q0 -22 16 -34 L13 -26 Q0 -16 -13 -26Z\" fill=\"#d1493f\"/></g><g transform=\"translate(76 100.88) scale(1.02)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><circle cx=\"-5\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><circle cx=\"9\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><path d=\"M-5 9 Q0 14 5 9\" stroke=\"#2d2320\" stroke-width=\"2.200\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M55 67 q21 -16 42 0 l3 13 q-24 -13 -48 0z\" fill=\"#f3a6a0\"/><g transform=\"translate(126 158) scale(1.02)\"><path d=\"M16 -8 Q44 -6 40 -30 Q38 -42 48 -44\" stroke=\"#a8693a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-18 0 V-24 Q-18 -38 0 -38 Q18 -38 18 -24 V0Z\" fill=\"#f6d365\"/><path d=\"M-20 0 L-17 -14 H17 L20 0Z\" fill=\"#e08a3c\"/><path d=\"M-10 -14 l2 8 M0 -14 l1 9 M10 -14 l-1 8\" stroke=\"#7a3d14\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><path d=\"M-16 -34 Q0 -22 16 -34 L13 -26 Q0 -16 -13 -26Z\" fill=\"#d1493f\"/></g><g transform=\"translate(126 100.88) scale(1.02)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><circle cx=\"-8\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><circle cx=\"6\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><path d=\"M-5 9 Q0 14 5 9\" stroke=\"#2d2320\" stroke-width=\"2.200\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M105 67 q21 -16 42 0 l3 13 q-24 -13 -48 0z\" fill=\"#fdfdfb\"/><g transform=\"translate(176 158) scale(1.02)\"><path d=\"M16 -8 Q44 -6 40 -30 Q38 -42 48 -44\" stroke=\"#a8693a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-18 0 V-24 Q-18 -38 0 -38 Q18 -38 18 -24 V0Z\" fill=\"#f6d365\"/><path d=\"M-20 0 L-17 -14 H17 L20 0Z\" fill=\"#e08a3c\"/><path d=\"M-10 -14 l2 8 M0 -14 l1 9 M10 -14 l-1 8\" stroke=\"#7a3d14\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><path d=\"M-16 -34 Q0 -22 16 -34 L13 -26 Q0 -16 -13 -26Z\" fill=\"#d1493f\"/></g><g transform=\"translate(176 100.88) scale(1.02)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><circle cx=\"-5\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><circle cx=\"9\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><path d=\"M-5 9 Q0 14 5 9\" stroke=\"#2d2320\" stroke-width=\"2.200\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M155 67 q21 -16 42 0 l3 13 q-24 -13 -48 0z\" fill=\"#a8d5c4\"/>",
+  "bins": "<rect width=\"260\" height=\"160\" fill=\"#f0dcc6\"/><rect y=\"122\" width=\"260\" height=\"38\" fill=\"#c9ad82\"/><g transform=\"translate(196 128) scale(0.92)\"><g class=\"a-bob\"><path d=\"M-14 0 L-20 20 h-9 M12 0 L20 18 h9\" stroke=\"#2d2320\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-26 -58 H26 L21 0 H-21Z\" fill=\"#7f95c9\"/><path d=\"M-10 -48 L-8 -10 M10 -48 L8 -10\" stroke=\"#5a6da3\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"rotate(-9 -28 -60)\"><rect x=\"-31\" y=\"-70\" width=\"62\" height=\"11\" rx=\"5\" fill=\"#5a6da3\"/><rect x=\"-8\" y=\"-77\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#5a6da3\"/></g></g></g><g transform=\"translate(48 130) scale(0.92)\"><g class=\"a-bob\"><path d=\"M-14 0 L-20 20 h-9 M12 0 L20 18 h9\" stroke=\"#2d2320\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-26 -58 H26 L21 0 H-21Z\" fill=\"#d98f8f\"/><path d=\"M-10 -48 L-8 -10 M10 -48 L8 -10\" stroke=\"#b46a6a\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"rotate(-9 -28 -60)\"><rect x=\"-31\" y=\"-70\" width=\"62\" height=\"11\" rx=\"5\" fill=\"#b46a6a\"/><rect x=\"-8\" y=\"-77\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#b46a6a\"/></g></g></g><g transform=\"translate(122 132) scale(1.35)\"><g class=\"a-shake\"><path d=\"M-14 0 L-20 20 h-9 M12 0 L20 18 h9\" stroke=\"#2d2320\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-26 -58 H26 L21 0 H-21Z\" fill=\"#6fa287\"/><path d=\"M-10 -48 L-8 -10 M10 -48 L8 -10\" stroke=\"#4d7a62\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"rotate(-9 -28 -60)\"><rect x=\"-31\" y=\"-70\" width=\"62\" height=\"11\" rx=\"5\" fill=\"#4d7a62\"/><rect x=\"-8\" y=\"-77\" width=\"16\" height=\"8\" rx=\"4\" fill=\"#4d7a62\"/></g></g></g>",
+  "well": "<rect width=\"260\" height=\"160\" fill=\"#dcebd3\"/><rect y=\"98\" width=\"260\" height=\"62\" fill=\"#bfd3a4\"/><g transform=\"translate(34 142) scale(1)\"><path d=\"M-19 -62 Q-20 -84 0 -84 Q20 -84 19 -62 L21 -34 H-21Z\" fill=\"#b9b0a4\"/><path d=\"M-22 0 V-28 Q-22 -45 0 -45 Q22 -45 22 -28 V0Z\" fill=\"#7f95c9\"/><circle cy=\"-62\" r=\"17\" fill=\"#f4cda8\"/><path d=\"M-17.500 -62 Q-19 -82 0 -82 Q19 -82 17.500 -62 Q12 -73 0 -72 Q-12 -73 -17.500 -62Z\" fill=\"#b9b0a4\"/><circle cx=\"-3\" cy=\"-60\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"9\" cy=\"-60\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-3 -51 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M23 126 h22 l-3 22 h-16z\" fill=\"#8a9bab\"/><path d=\"M23 126 q11 -13 22 0\" stroke=\"#5c6675\" stroke-width=\"2.500\" fill=\"none\"/><g transform=\"translate(222 142) scale(1)\"><path d=\"M-22 0 V-28 Q-22 -45 0 -45 Q22 -45 22 -28 V0Z\" fill=\"#c97b6a\"/><circle cy=\"-62\" r=\"17\" fill=\"#f4cda8\"/><path d=\"M-17.500 -62 Q-19 -82 0 -82 Q19 -82 17.500 -62 Q12 -73 0 -72 Q-12 -73 -17.500 -62Z\" fill=\"#4a362b\"/><circle cx=\"-9\" cy=\"-60\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"3\" cy=\"-60\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-3 -51 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M211 126 h22 l-3 22 h-16z\" fill=\"#8a9bab\"/><path d=\"M211 126 q11 -13 22 0\" stroke=\"#5c6675\" stroke-width=\"2.500\" fill=\"none\"/><g transform=\"translate(184 142) scale(1)\"><path d=\"M-19 -62 Q-20 -84 0 -84 Q20 -84 19 -62 L21 -34 H-21Z\" fill=\"#6b4433\"/><path d=\"M-22 0 V-28 Q-22 -45 0 -45 Q22 -45 22 -28 V0Z\" fill=\"#d9b25f\"/><circle cy=\"-62\" r=\"17\" fill=\"#f4cda8\"/><path d=\"M-17.500 -62 Q-19 -82 0 -82 Q19 -82 17.500 -62 Q12 -73 0 -72 Q-12 -73 -17.500 -62Z\" fill=\"#6b4433\"/><circle cx=\"-9\" cy=\"-60\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"3\" cy=\"-60\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-3 -51 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><path d=\"M173 126 h22 l-3 22 h-16z\" fill=\"#8a9bab\"/><path d=\"M173 126 q11 -13 22 0\" stroke=\"#5c6675\" stroke-width=\"2.500\" fill=\"none\"/><path d=\"M76 44 L82 118 M150 44 L144 118\" stroke=\"#8a5c38\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M62 46 L113 18 L164 46Z\" fill=\"#c8483f\"/><path d=\"M113 46 V88\" stroke=\"#6b5a45\" stroke-width=\"3\"/><path d=\"M102 86 h22 l-3 19 h-16z\" fill=\"#a9744a\"/><path d=\"M66 112 H160 V146 Q160 156 113 156 Q66 156 66 146Z\" fill=\"#a7afb8\"/><ellipse cx=\"113\" cy=\"112\" rx=\"47\" ry=\"10\" fill=\"#7fc0e0\"/><path d=\"M66 112 a47 10 0 0 0 94 0\" stroke=\"#8d969f\" stroke-width=\"5\" fill=\"none\"/><path d=\"M86 122 v14 M112 128 v18 M140 122 v14 M72 140 h80\" stroke=\"#8d969f\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+  "sulk": "<rect width=\"260\" height=\"160\" fill=\"#f4b183\"/><circle cx=\"188\" cy=\"82\" r=\"38\" fill=\"#ffd98a\"/><path d=\"M0 134 L130 104 L260 134 V160 H0Z\" fill=\"#6d5a78\"/><path d=\"M0 134 L130 104 L260 134\" stroke=\"#4f4058\" stroke-width=\"9\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M30 160 L48 128 M74 160 L88 120 M118 160 L122 114 M162 160 L156 114 M206 160 L192 122\" stroke=\"#5c4b67\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(112 116) scale(1.28)\"><path d=\"M16 -8 Q44 -6 40 -30 Q38 -42 48 -44\" stroke=\"#a8693a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-18 0 V-24 Q-18 -38 0 -38 Q18 -38 18 -24 V0Z\" fill=\"#f6d365\"/><path d=\"M-20 0 L-17 -14 H17 L20 0Z\" fill=\"#e08a3c\"/><path d=\"M-10 -14 l2 8 M0 -14 l1 9 M10 -14 l-1 8\" stroke=\"#7a3d14\" stroke-width=\"2.600\" stroke-linecap=\"round\"/></g><g transform=\"translate(112 44.31999999999999) scale(1.28)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/></g><g class=\"a-bob\"><path d=\"M54 44 q9 -9 18 0 q-9 9 -18 0 M60 26 q6 -6 12 0 q-6 6 -12 0\" fill=\"#fff4e6\"/></g>",
+  "rain": "<rect width=\"260\" height=\"160\" fill=\"#4b4560\"/><path d=\"M0 32 H260 M0 64 H260 M0 96 H260 M0 128 H260\" stroke=\"#3d3850\" stroke-width=\"3\"/><path d=\"M70 0 V32 M180 32 V64 M50 64 V96 M210 96 V128 M110 128 V160\" stroke=\"#3d3850\" stroke-width=\"3\"/><g transform=\"translate(134 46) scale(0.72)\"><ellipse rx=\"33\" ry=\"26\" fill=\"#2f2a40\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"23\" fill=\"#2f2a40\"/><circle cx=\"-47\" cy=\"13\" r=\"12\" fill=\"#2f2a40\"/><circle cx=\"-20\" cy=\"37\" r=\"12\" fill=\"#2f2a40\"/><g stroke=\"#2f2a40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"23\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"23\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"24\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"24\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"18\"/></g></g><g transform=\"translate(134 46) scale(0.72)\"><ellipse rx=\"27\" ry=\"20\" fill=\"#5d74a8\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"17\" fill=\"#5d74a8\"/><circle cx=\"-47\" cy=\"13\" r=\"6\" fill=\"#5d74a8\"/><circle cx=\"-20\" cy=\"37\" r=\"6\" fill=\"#5d74a8\"/><g stroke=\"#5d74a8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"11\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"11\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"12\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"12\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"6\"/></g></g><g class=\"a-blink\" stroke=\"#a9d3ea\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M104 66 l-6 22 M126 78 l-6 22 M148 70 l-6 22 M168 62 l-6 22 M114 100 l-5 18 M138 104 l-5 18 M160 96 l-5 18\"/></g><path d=\"M78 126 H186 L176 158 H88Z\" fill=\"#c9b04a\"/><ellipse cx=\"132\" cy=\"126\" rx=\"54\" ry=\"9\" fill=\"#7fc0e0\"/><path d=\"M118 122 l-5 -9 M146 122 l6 -9\" stroke=\"#a9d3ea\" stroke-width=\"4\" stroke-linecap=\"round\"/>",
+  "monk": "<rect width=\"260\" height=\"160\" fill=\"#5b4a63\"/><rect y=\"122\" width=\"260\" height=\"38\" fill=\"#46394e\"/><g class=\"a-bob\" stroke=\"#ffd98a\" fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M118 62 q-12 16 0 32\"/><path d=\"M102 52 q-19 26 0 52\"/><path d=\"M86 42 q-26 36 0 72\"/></g><path d=\"M134 160 V124 Q134 98 172 98 Q210 98 210 124 V160Z\" fill=\"#c8483f\"/><path d=\"M150 102 L196 160 M172 98 L210 146 M140 112 L176 160\" stroke=\"#f4c430\" stroke-width=\"3\"/><path d=\"M158 136 L172 112 L186 136Z\" fill=\"#f4cda8\"/><circle cx=\"172\" cy=\"74\" r=\"23\" fill=\"#f4cda8\"/><path d=\"M160 74 q4 5 8 0 M176 74 q4 5 8 0\" stroke=\"#2d2320\" stroke-width=\"2.500\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"172\" cy=\"86\" rx=\"4\" ry=\"3\" fill=\"#b65f4a\"/><path d=\"M136 60 Q133 32 147 14 Q161 32 158 60Z\" fill=\"#c8483f\" transform=\"rotate(-16 147 60)\"/><path d=\"M186 60 Q183 32 197 14 Q211 32 208 60Z\" fill=\"#c8483f\" transform=\"rotate(16 197 60)\"/><path d=\"M148 60 Q145 32 159 14 Q173 32 170 60Z\" fill=\"#f4c430\" transform=\"rotate(-8 159 60)\"/><path d=\"M174 60 Q171 32 185 14 Q199 32 196 60Z\" fill=\"#f4c430\" transform=\"rotate(8 185 60)\"/><path d=\"M161 60 Q158 32 172 14 Q186 32 183 60Z\" fill=\"#e8743f\" transform=\"rotate(0 172 60)\"/><circle cx=\"172\" cy=\"42\" r=\"5\" fill=\"#fff4e6\"/><path d=\"M144 62 Q172 50 200 62\" stroke=\"#c8483f\" stroke-width=\"6\" fill=\"none\"/><g transform=\"rotate(-24 48 124)\"><g transform=\"translate(48 124) scale(1.15)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><path d=\"M-10 -1 q3 4 6 0 M4 -1 q3 4 6 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cy=\"10\" rx=\"5\" ry=\"4\" fill=\"#8f3b2e\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M18 146 L26 112 M78 146 L70 112\" stroke=\"#a8693a\" stroke-width=\"11\" stroke-linecap=\"round\"/></g>",
+  "left": "<rect width=\"260\" height=\"160\" fill=\"#2b3358\"/><g transform=\"translate(52 132) scale(1.7)\" fill=\"#46507d\"><circle cx=\"-20\" cy=\"0\" r=\"13\"/><circle r=\"19\"/><circle cx=\"22\" cy=\"2\" r=\"14\"/><rect x=\"-33\" y=\"0\" width=\"69\" height=\"15\" rx=\"7\"/></g><g transform=\"translate(214 140) scale(1.9)\" fill=\"#46507d\"><circle cx=\"-20\" cy=\"0\" r=\"13\"/><circle r=\"19\"/><circle cx=\"22\" cy=\"2\" r=\"14\"/><rect x=\"-33\" y=\"0\" width=\"69\" height=\"15\" rx=\"7\"/></g><circle cx=\"214\" cy=\"34\" r=\"17\" fill=\"#ffe9a8\"/><path d=\"M92 160 V132 Q92 104 130 104 Q168 104 168 132 V160Z\" fill=\"#6f8fa8\"/><path d=\"M130 104 V160 M100 126 H160\" stroke=\"#547186\" stroke-width=\"4\"/><g transform=\"translate(130 76) scale(1.75)\"><circle r=\"16\" fill=\"#f4cda8\"/><circle cx=\"-7\" cy=\"2\" r=\"2.4\" fill=\"#2d2320\"/><circle cx=\"5\" cy=\"2\" r=\"2.4\" fill=\"#2d2320\"/><path d=\"M-19 2 Q-20 -20 0 -21 Q20 -20 19 2 L13 2 Q12 -8 0 -8 Q-12 -8 -13 2Z\" fill=\"#e3b23c\"/><path d=\"M0 -21 V-31\" stroke=\"#d1493f\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M-3 10 h6\" stroke=\"#2d2320\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><circle cx=\"70\" cy=\"126\" r=\"19\" fill=\"#d98f5f\"/><path d=\"M62 108 l8 8 l9 -9\" stroke=\"#b46f42\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100 132 L80 118\" stroke=\"#6f8fa8\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M172 54 q7 10 0 14 q-7 -4 0 -14\" fill=\"#a9dcf5\"/>",
+  "knock": "<rect width=\"260\" height=\"160\" fill=\"#39324a\"/><rect y=\"130\" width=\"260\" height=\"30\" fill=\"#2c2639\"/><rect x=\"74\" y=\"8\" width=\"112\" height=\"140\" fill=\"#5d74a8\"/><circle cx=\"160\" cy=\"34\" r=\"11\" fill=\"#ffe9a8\"/><path d=\"M74 148 H186 L206 160 H54Z\" fill=\"#8f9fca\" opacity=\"0.4\"/><g transform=\"translate(128 150) scale(1.36)\"><path d=\"M16 -8 Q44 -6 40 -30 Q38 -42 48 -44\" stroke=\"#a8693a\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-18 0 V-24 Q-18 -38 0 -38 Q18 -38 18 -24 V0Z\" fill=\"#f6d365\"/><path d=\"M-20 0 L-17 -14 H17 L20 0Z\" fill=\"#e08a3c\"/><path d=\"M-10 -14 l2 8 M0 -14 l1 9 M10 -14 l-1 8\" stroke=\"#7a3d14\" stroke-width=\"2.600\" stroke-linecap=\"round\"/><path d=\"M-16 -34 Q0 -22 16 -34 L13 -26 Q0 -16 -13 -26Z\" fill=\"#d1493f\"/><path d=\"M14 -28 L28 -46\" stroke=\"#f6d365\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"-49\" r=\"6\" fill=\"#a8693a\"/></g><g transform=\"translate(128 73.83999999999999) scale(1.36)\"><circle cx=\"-23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"23\" cy=\"0\" r=\"8\" fill=\"#a8693a\"/><circle cx=\"-23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle cx=\"23\" cy=\"0\" r=\"4\" fill=\"#f7d3ae\"/><circle r=\"23\" fill=\"#a8693a\"/><path d=\"M0 18 Q-20 14 -17 -4 Q-14 -13 0 -7 Q14 -13 17 -4 Q20 14 0 18Z\" fill=\"#f7d3ae\"/><circle cx=\"-7\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><circle cx=\"7\" cy=\"-1\" r=\"2.8\" fill=\"#2d2320\"/><path d=\"M-3 11 h6\" stroke=\"#2d2320\" stroke-width=\"2.200\" stroke-linecap=\"round\"/><path d=\"M-22 -9 Q0 -20 22 -9\" stroke=\"#f4c430\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-6 -14 q3 -8 6 0 q3 -8 6 0\" stroke=\"#f4c430\" stroke-width=\"3.500\" fill=\"none\" stroke-linecap=\"round\"/></g><path d=\"M186 8 L238 -4 V160 L186 148Z\" fill=\"#8a5c38\"/><path d=\"M196 20 L228 13 V70 L196 71Z M196 84 L228 85 V142 L196 134Z\" fill=\"#754c2d\"/><circle cx=\"194\" cy=\"80\" r=\"5\" fill=\"#f4c430\"/><rect x=\"64\" y=\"2\" width=\"10\" height=\"148\" fill=\"#754c2d\"/><rect x=\"64\" y=\"0\" width=\"130\" height=\"9\" fill=\"#754c2d\"/>"
+ }
+}

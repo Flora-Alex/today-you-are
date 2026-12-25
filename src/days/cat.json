@@ -1,0 +1,545 @@
+{
+ "id": "cat",
+ "name": "一只猫",
+ "meters": [
+  {
+   "key": "food",
+   "name": "罐头",
+   "color": "#f2a65a",
+   "low": {
+    "why": "罐头见底",
+    "end": "碗见底了。你走到人类面前，慢慢倒下，然后睁开一只眼，看有没有人在看。"
+   },
+   "high": {
+    "why": "罐头吃撑",
+    "end": "你吃成了一个球。人类下单了一台猫用跑步机。"
+   },
+   "win": "你重了二两。你认为是毛比较蓬松。"
+  },
+  {
+   "key": "nap",
+   "name": "睡眠",
+   "color": "#8fa8e0",
+   "low": {
+    "why": "睡眠见底",
+    "end": "你站着睡着了，从书架上掉了下来。没人看见。其实有监控。"
+   },
+   "high": {
+    "why": "睡过了头",
+    "end": "你睡过了一整天。什么都没发生。对你来说，很圆满。"
+   },
+   "win": "今天睡了十七个小时，比平时少。"
+  },
+  {
+   "key": "pride",
+   "name": "体面",
+   "color": "#e8c14d",
+   "low": {
+    "why": "体面见底",
+    "end": "你卡在纸袋里的照片，成了人类的头像。"
+   },
+   "high": {
+    "why": "体面爆表",
+    "end": "你高贵到不想再理任何人。人类在你面前说话开始用“您”。"
+   },
+   "win": "整栋楼的猫都听说了你。"
+  },
+  {
+   "key": "love",
+   "name": "耐心",
+   "color": "#e98b8b",
+   "low": {
+    "why": "耐心见底",
+    "end": "人类打开搜索框，输入：猫 是不是 故意的。"
+   },
+   "high": {
+    "why": "宠爱过头",
+    "end": "人类决定辞职，以后天天在家陪你。你的白天，没了。"
+   },
+   "win": "人类在日记里写：它今天好像有点爱我。你不同意这个说法。"
+  }
+ ],
+ "face": "<path d=\"M14 52 L18 12 L42 32 Q55 28 68 32 L92 12 L96 52 Q104 78 92 98 Q76 118 55 118 Q34 118 18 98 Q6 78 14 52Z\" fill=\"#e9a25f\"/><path d=\"M22 24 L24 42 L36 33Z M88 24 L86 42 L74 33Z\" fill=\"#f7cfae\"/><path d=\"M48 30 L50 46 M55 29 V48 M62 30 L60 46\" stroke=\"#c97b3a\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"36\" cy=\"68\" rx=\"13\" ry=\"12\" fill=\"#fffaf2\"/><ellipse cx=\"74\" cy=\"68\" rx=\"13\" ry=\"12\" fill=\"#fffaf2\"/><path d=\"M50 84 H60 L55 90Z\" fill=\"#b65f4a\"/><path d=\"M55 90 Q50 98 43 94 M55 90 Q60 98 67 94\" fill=\"none\" stroke=\"#2d2320\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M4 82 L24 85 M4 94 L24 91 M106 82 L86 85 M106 94 L86 91\" stroke=\"#fffaf2\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+ "eyes": {
+  "at": [
+   [
+    36,
+    68
+   ],
+   [
+    74,
+    68
+   ]
+  ],
+  "rx": 5,
+  "ry": 9,
+  "color": "#2d2320"
+ },
+ "lid": {
+  "meter": "nap",
+  "color": "#e9a25f"
+ },
+ "cards": [
+  [
+   {
+    "t": "05:00",
+    "sky": [
+     "#f6c9a8",
+     "#8fb3d9"
+    ],
+    "art": "bed",
+    "q": "人类还在睡。你的碗空着。",
+    "L": {
+     "label": "踩脸",
+     "fx": {
+      "food": 21,
+      "love": -15
+     },
+     "say": "人类睁开一只眼，给你开了罐头，眼神像在开离婚协议。"
+    },
+    "R": {
+     "label": "再睡一会儿",
+     "fx": {
+      "nap": 17,
+      "food": -19
+     },
+     "say": "你决定再给人类一次机会。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "08:10",
+    "sky": [
+     "#fbe3b5",
+     "#a9d3ea"
+    ],
+    "art": "cup3",
+    "q": "桌边有一只水杯，离桌沿还有三厘米。",
+    "L": {
+     "label": "推下去",
+     "fx": {
+      "pride": 24,
+      "love": -4
+     },
+     "say": "啪。你低头看了看，又抬头看了看人类。",
+     "set": "glass"
+    },
+    "R": {
+     "label": "只是看着它",
+     "fx": {
+      "nap": -24,
+      "pride": -10,
+      "food": -12
+     },
+     "say": "你盯了它四十分钟。很累。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "10:00",
+    "sky": [
+     "#fdf0cf",
+     "#9fd0ee"
+    ],
+    "art": "laptop",
+    "q": "人类开始开会。键盘看起来很暖和。",
+    "L": {
+     "label": "躺上去",
+     "fx": {
+      "nap": 16,
+      "love": -8
+     },
+     "say": "你按住了 g 键，睡得很香。",
+     "set": "typed"
+    },
+    "R": {
+     "label": "走到镜头前",
+     "fx": {
+      "pride": 4,
+      "love": 12
+     },
+     "say": "所有人都看见你了。这很合理。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "typed",
+    "t": "10:06",
+    "sky": [
+     "#fdf0cf",
+     "#9fd0ee"
+    ],
+    "art": "chat",
+    "q": "“ggggggg”发给了老板。老板回了两个字。",
+    "L": {
+     "label": "深藏功与名",
+     "fx": {
+      "pride": 16,
+      "nap": 7
+     },
+     "say": "项目就这么定了。没人知道是你批的。"
+    },
+    "R": {
+     "label": "再回一行",
+     "fx": {
+      "pride": 10,
+      "love": -17
+     },
+     "say": "“hhhhhhhhh”。人类冲了过来。"
+    }
+   },
+   {
+    "t": "10:06",
+    "sky": [
+     "#fdf0cf",
+     "#9fd0ee"
+    ],
+    "art": "meet",
+    "q": "会议停了。八个人都在说你可爱。",
+    "L": {
+     "label": "转过去，留个背影",
+     "fx": {
+      "pride": 12,
+      "love": -6
+     },
+     "say": "准确地说，留了个屁股。"
+    },
+    "R": {
+     "label": "喵一声",
+     "fx": {
+      "love": 15,
+      "pride": -16,
+      "food": 18
+     },
+     "say": "会议多开了二十分钟，没有人在聊工作。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "12:30",
+    "sky": [
+     "#fff3d6",
+     "#8cc7ee"
+    ],
+    "art": "box",
+    "q": "快递到了。箱子比里面的东西大很多。",
+    "L": {
+     "label": "先住进箱子",
+     "fx": {
+      "nap": 11,
+      "pride": 6,
+      "food": -9
+     },
+     "say": "尺寸刚好。这是你今年收到最好的礼物。"
+    },
+    "R": {
+     "label": "看看里面是什么",
+     "fx": {
+      "pride": -7,
+      "food": -10
+     },
+     "say": "一件毛衣。尺寸不像是给人类的。",
+     "set": "sweater"
+    }
+   }
+  ],
+  [
+   {
+    "if": "sweater",
+    "t": "12:45",
+    "sky": [
+     "#fff3d6",
+     "#8cc7ee"
+    ],
+    "art": "sweater",
+    "q": "毛衣是给你的。胸口有一只驯鹿。",
+    "L": {
+     "label": "当场装死",
+     "fx": {
+      "pride": -21,
+      "love": 15
+     },
+     "say": "人类笑出了声，还是给你穿上了。"
+    },
+    "R": {
+     "label": "满屋子逃",
+     "fx": {
+      "nap": -20,
+      "love": -6,
+      "pride": 8
+     },
+     "say": "你赢了。窗帘输了。"
+    }
+   },
+   {
+    "t": "14:20",
+    "sky": [
+     "#fdebc4",
+     "#86bfe6"
+    ],
+    "art": "red",
+    "q": "墙角出现了一个红点。",
+    "L": {
+     "label": "抓住它",
+     "fx": {
+      "pride": -10,
+      "nap": -17,
+      "love": 15
+     },
+     "say": "你按住了它。它在你的爪子上面。这怎么可能。"
+    },
+    "R": {
+     "label": "假装没看见",
+     "fx": {
+      "pride": 13,
+      "nap": -8
+     },
+     "say": "可惜尾巴出卖了你。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "lord.fixed",
+    "t": "15:10",
+    "sky": [
+     "#fbdca4",
+     "#7fb2dc"
+    ],
+    "art": "patch",
+    "q": "楼顶有一块是新补的，颜色不一样，是个翻跟头的形状。",
+    "L": {
+     "label": "躺在下面看",
+     "fx": {
+      "nap": 8,
+      "food": -6
+     },
+     "say": "你看了一下午。你觉得它翻了一圈。"
+    },
+    "R": {
+     "label": "跳上去挠一下",
+     "fx": {
+      "pride": 8,
+      "nap": -6
+     },
+     "say": "楼上有谁，也挠了一下。"
+    }
+   },
+   {
+    "if": "lord.done",
+    "t": "15:10",
+    "sky": [
+     "#fbdca4",
+     "#7fb2dc"
+    ],
+    "art": "sun",
+    "q": "楼顶有个洞，是个翻跟头的形状。太阳照进来，正好一块。",
+    "L": {
+     "label": "睡在那块光里",
+     "fx": {
+      "nap": 8,
+      "food": -6
+     },
+     "say": "光是翻跟头的形状。你也只好睡成那个形状。"
+    },
+    "R": {
+     "label": "从洞里爬上去",
+     "fx": {
+      "pride": 8,
+      "nap": -6
+     },
+     "say": "上面坐着一只猴。你们都觉得，对方该剪毛了。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "16:00",
+    "sky": [
+     "#fbdca4",
+     "#7fb2dc"
+    ],
+    "art": "fridge",
+    "q": "冰箱没关严。里面有光，还有三文鱼。",
+    "L": {
+     "label": "进去",
+     "fx": {
+      "food": 22,
+      "love": -10
+     },
+     "say": "门在你身后关上了。你和三文鱼对视了六分钟。"
+    },
+    "R": {
+     "label": "蹲在门口惨叫",
+     "fx": {
+      "food": 4,
+      "pride": -18
+     },
+     "say": "听起来像三天没吃饭。其实是三十分钟。"
+    }
+   }
+  ],
+  [
+   {
+    "if": "glass",
+    "t": "18:20",
+    "sky": [
+     "#f7a072",
+     "#6f7fb8"
+    ],
+    "art": "shard",
+    "q": "人类光着脚走进厨房。早上那只杯子，还有一片没扫干净。",
+    "L": {
+     "label": "横在前面不让过",
+     "fx": {
+      "love": 24,
+      "pride": 5
+     },
+     "say": "人类蹲下来摸你：“今天怎么这么黏人。”你没有解释。"
+    },
+    "R": {
+     "label": "先走一步",
+     "fx": {
+      "love": -13,
+      "nap": 4
+     },
+     "say": "身后传来一声很长的“啊”。"
+    }
+   },
+   {
+    "t": "18:20",
+    "sky": [
+     "#f7a072",
+     "#6f7fb8"
+    ],
+    "art": "cup2",
+    "q": "那只水杯还在。现在离桌沿只有两厘米了。",
+    "L": {
+     "label": "忍不了，推",
+     "fx": {
+      "pride": 17,
+      "love": -4
+     },
+     "say": "你等了十个小时。值得。"
+    },
+    "R": {
+     "label": "往里拨一拨",
+     "fx": {
+      "love": 14,
+      "pride": -12
+     },
+     "say": "没有人看见。最好没有。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "20:00",
+    "sky": [
+     "#c76f7c",
+     "#4d5a94"
+    ],
+    "night": true,
+    "art": "trash",
+    "q": "人类抱了抱你，说要出门。是去倒垃圾。",
+    "L": {
+     "label": "在门口哭",
+     "fx": {
+      "love": 12,
+      "pride": -11
+     },
+     "say": "邻居开门问，是不是有人不要孩子了。"
+    },
+    "R": {
+     "label": "头也不抬",
+     "fx": {
+      "pride": 12,
+      "love": -14
+     },
+     "say": "三分钟后门开了，你正好坐在门口。巧合。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "21:30",
+    "sky": [
+     "#7d5a8c",
+     "#353f74"
+    ],
+    "night": true,
+    "art": "hair",
+    "q": "一个毛球要出来了。地点你来定。",
+    "L": {
+     "label": "地毯",
+     "fx": {
+      "love": -10,
+      "nap": 4,
+      "food": -13
+     },
+     "say": "好清理的地板有二十平米，你没有选。"
+    },
+    "R": {
+     "label": "拖鞋里面",
+     "fx": {
+      "love": -10,
+      "pride": 11,
+      "food": -14
+     },
+     "say": "这叫伏笔。"
+    }
+   }
+  ],
+  [
+   {
+    "t": "23:00",
+    "sky": [
+     "#3b3f73",
+     "#1d2547"
+    ],
+    "night": true,
+    "art": "night",
+    "q": "人类关了灯，说晚安。",
+    "L": {
+     "label": "开始跑酷",
+     "fx": {
+      "love": -18,
+      "pride": 20,
+      "nap": -24
+     },
+     "say": "从衣柜到床头，四秒二，个人最好成绩。"
+    },
+    "R": {
+     "label": "睡在人类腿上",
+     "fx": {
+      "love": 18,
+      "nap": 10
+     },
+     "say": "人类的腿麻了，一整晚没敢动。"
+    }
+   }
+  ]
+ ],
+ "art": {
+  "bed": "<rect width=\"260\" height=\"160\" fill=\"#cfd9ee\"/><rect x=\"14\" y=\"84\" width=\"170\" height=\"60\" rx=\"12\" fill=\"#7f95c9\"/><rect x=\"18\" y=\"62\" width=\"58\" height=\"34\" rx=\"14\" fill=\"#fff\"/><circle cx=\"52\" cy=\"70\" r=\"18\" fill=\"#f4cda8\"/><path d=\"M44 71 q4 4 8 0 M55 71 q4 4 8 0\" stroke=\"#2d2320\" stroke-width=\"2\" fill=\"none\"/><path d=\"M34 62 q18 -20 36 0\" fill=\"#5b4334\"/><text x=\"82\" y=\"54\" font-size=\"18\" fill=\"#5a6da3\">z z</text><path d=\"M204 128 h44 l-7 18 h-30z\" fill=\"#e07a5f\"/><ellipse cx=\"226\" cy=\"128\" rx=\"22\" ry=\"5\" fill=\"#fff4e6\"/>",
+  "cup3": "<rect width=\"260\" height=\"160\" fill=\"#dfeaf0\"/><rect y=\"104\" width=\"196\" height=\"12\" rx=\"3\" fill=\"#a9744a\"/><rect x=\"24\" y=\"116\" width=\"10\" height=\"44\" fill=\"#8a5c38\"/><path d=\"M118 62 h34 l-4 42 h-26z\" fill=\"#fff\" stroke=\"#6b9bb5\" stroke-width=\"3\"/><path d=\"M121 78 h28 l-3 24 h-22z\" fill=\"#9fd0e6\"/><path d=\"M154 128 H196\" stroke=\"#c0563f\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><text x=\"204\" y=\"133\" font-size=\"14\" fill=\"#c0563f\">3 厘米</text>",
+  "cup2": "<rect width=\"260\" height=\"160\" fill=\"#dfeaf0\"/><rect y=\"104\" width=\"196\" height=\"12\" rx=\"3\" fill=\"#a9744a\"/><rect x=\"24\" y=\"116\" width=\"10\" height=\"44\" fill=\"#8a5c38\"/><path d=\"M136 62 h34 l-4 42 h-26z\" fill=\"#fff\" stroke=\"#6b9bb5\" stroke-width=\"3\"/><path d=\"M139 78 h28 l-3 24 h-22z\" fill=\"#9fd0e6\"/><path d=\"M172 128 H196\" stroke=\"#c0563f\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><text x=\"204\" y=\"133\" font-size=\"14\" fill=\"#c0563f\">2 厘米</text>",
+  "laptop": "<rect width=\"260\" height=\"160\" fill=\"#f3e3cf\"/><rect x=\"66\" y=\"28\" width=\"128\" height=\"78\" rx=\"8\" fill=\"#3d4456\"/><rect x=\"73\" y=\"35\" width=\"114\" height=\"64\" rx=\"4\" fill=\"#a8d5c4\"/><path d=\"M46 112 h168 l12 20 h-192z\" fill=\"#c9ccd6\"/><g stroke=\"#e98b8b\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M100 104 q-6 -10 0 -18 M130 104 q-6 -10 0 -18 M160 104 q-6 -10 0 -18\"/></g>",
+  "chat": "<rect width=\"260\" height=\"160\" fill=\"#e4efe6\"/><rect x=\"86\" y=\"24\" width=\"154\" height=\"44\" rx=\"16\" fill=\"#95d17c\"/><text x=\"104\" y=\"53\" font-size=\"20\" fill=\"#24401b\">ggggggg</text><circle cx=\"34\" cy=\"110\" r=\"17\" fill=\"#54617f\"/><rect x=\"60\" y=\"88\" width=\"84\" height=\"44\" rx=\"16\" fill=\"#fff\"/><text x=\"78\" y=\"117\" font-size=\"19\" fill=\"#2d2320\">同意。</text>",
+  "meet": "<rect width=\"260\" height=\"160\" fill=\"#39415a\"/><rect x=\"14\" y=\"20\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#f7d08a\"/><circle cx=\"40\" cy=\"50\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M33 48 h3 M44 48 h3 M34 54 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"74\" y=\"20\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#b9c4ec\"/><circle cx=\"100\" cy=\"50\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M93 48 h3 M104 48 h3 M94 54 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"134\" y=\"20\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#f3a6a0\"/><circle cx=\"160\" cy=\"50\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M153 48 h3 M164 48 h3 M154 54 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"194\" y=\"20\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#a8d5c4\"/><circle cx=\"220\" cy=\"50\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M213 48 h3 M224 48 h3 M214 54 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"14\" y=\"82\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#f7d08a\"/><circle cx=\"40\" cy=\"112\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M33 110 h3 M44 110 h3 M34 116 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"74\" y=\"82\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#b9c4ec\"/><circle cx=\"100\" cy=\"112\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M93 110 h3 M104 110 h3 M94 116 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"134\" y=\"82\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#f3a6a0\"/><circle cx=\"160\" cy=\"112\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M153 110 h3 M164 110 h3 M154 116 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"194\" y=\"82\" width=\"52\" height=\"54\" rx=\"8\" fill=\"#a8d5c4\"/><circle cx=\"220\" cy=\"112\" r=\"14\" fill=\"#fff4e6\"/><path d=\"M213 110 h3 M224 110 h3 M214 116 q6 7 12 0\" stroke=\"#2d2320\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
+  "box": "<rect width=\"260\" height=\"160\" fill=\"#f1ead9\"/><rect y=\"118\" width=\"260\" height=\"42\" fill=\"#e6d3b8\"/><path d=\"M62 64 h136 v76 h-136z\" fill=\"#c8935a\"/><path d=\"M62 64 l-26 -22 h58 l14 22z M198 64 l26 -22 h-58 l-14 22z\" fill=\"#dcae78\"/><rect x=\"120\" y=\"64\" width=\"20\" height=\"76\" fill=\"#e7cfa4\"/><circle cx=\"130\" cy=\"58\" r=\"6\" fill=\"#7a9cc6\"/>",
+  "sweater": "<rect width=\"260\" height=\"160\" fill=\"#e8efe4\"/><path d=\"M84 30 h30 q16 14 32 0 h30 l38 40 -22 20 -16 -14 v68 h-92 v-68 l-16 14 -22 -20z\" fill=\"#c8483f\"/><path d=\"M84 132 h92 v12 h-92z M106 30 q24 24 48 0\" fill=\"#fff4e6\"/><ellipse cx=\"130\" cy=\"96\" rx=\"17\" ry=\"21\" fill=\"#9a6a43\"/><path d=\"M118 78 l-12 -16 M112 70 l-9 1 M142 78 l12 -16 M148 70 l9 1\" stroke=\"#6d4526\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"130\" cy=\"108\" r=\"6\" fill=\"#f7d08a\"/><circle cx=\"123\" cy=\"92\" r=\"2.6\" fill=\"#2d2320\"/><circle cx=\"137\" cy=\"92\" r=\"2.6\" fill=\"#2d2320\"/>",
+  "red": "<rect width=\"260\" height=\"160\" fill=\"#efe6da\"/><rect y=\"118\" width=\"260\" height=\"42\" fill=\"#e6d3b8\"/><g class=\"a-sway\"><circle cx=\"130\" cy=\"112\" r=\"16\" fill=\"#ff3b3033\"/><circle cx=\"130\" cy=\"112\" r=\"7\" fill=\"#ff3b30\"/></g>",
+  "fridge": "<rect width=\"260\" height=\"160\" fill=\"#3f4a63\"/><path d=\"M96 14 L10 146 h86z\" fill=\"#ffe9a855\"/><rect x=\"96\" y=\"10\" width=\"106\" height=\"142\" rx=\"10\" fill=\"#dfe7ec\"/><rect x=\"88\" y=\"10\" width=\"10\" height=\"142\" fill=\"#fff3bf\"/><rect x=\"190\" y=\"50\" width=\"5\" height=\"40\" rx=\"2\" fill=\"#8b98a5\"/><path d=\"M30 118 q24 -22 50 0 q-24 14 -50 0z\" fill=\"#ff9b7a\"/><path d=\"M42 116 q12 -8 26 0 M46 121 q10 -5 18 0\" stroke=\"#ffd9c9\" stroke-width=\"3\" fill=\"none\"/>",
+  "shard": "<rect width=\"260\" height=\"160\" fill=\"#e9eef0\"/><rect y=\"112\" width=\"260\" height=\"48\" fill=\"#cfd6d8\"/><path d=\"M66 8 h40 v78 q34 6 40 24 h-78 q-6 -40 -2 -102z\" fill=\"#f4cda8\"/><path d=\"M178 132 l10 -22 8 14 12 -8 -4 18z\" fill=\"#9fd0e6\" stroke=\"#6b9bb5\" stroke-width=\"2\"/><path d=\"M206 98 l5 -8 M214 104 l9 -4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/>",
+  "trash": "<rect width=\"260\" height=\"160\" fill=\"#f0dcc6\"/><rect x=\"138\" y=\"16\" width=\"86\" height=\"130\" rx=\"4\" fill=\"#8a5c38\"/><circle cx=\"152\" cy=\"84\" r=\"5\" fill=\"#f7d08a\"/><path d=\"M64 146 q-26 -46 14 -66 q-6 -12 6 -16 q12 4 6 16 q42 20 16 66z\" fill=\"#4a4f5e\"/><text x=\"26\" y=\"50\" font-size=\"15\" fill=\"#8a5c38\">“我很快回来”</text>",
+  "hair": "<rect width=\"260\" height=\"160\" fill=\"#efe3e6\"/><ellipse cx=\"82\" cy=\"128\" rx=\"70\" ry=\"20\" fill=\"#d6a2ac\"/><ellipse cx=\"82\" cy=\"128\" rx=\"52\" ry=\"13\" fill=\"#e7c1c8\"/><path d=\"M160 132 q0 -40 34 -40 q34 0 44 32 q2 14 -12 14 h-54 q-12 0 -12 -6z\" fill=\"#7d93c4\"/><path d=\"M168 122 q12 -20 34 -18\" stroke=\"#a9bbe2\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"130\" cy=\"62\" r=\"13\" fill=\"#b98352\"/><path d=\"M118 60 q12 -14 24 2 M120 68 q12 6 20 -4\" stroke=\"#7c5230\" stroke-width=\"2.4\" fill=\"none\"/>",
+  "night": "<rect width=\"260\" height=\"160\" fill=\"#26304f\"/><rect x=\"24\" y=\"18\" width=\"84\" height=\"84\" rx=\"8\" fill=\"#41508a\"/><circle cx=\"78\" cy=\"48\" r=\"18\" fill=\"#ffe9a8\"/><circle cx=\"86\" cy=\"43\" r=\"16\" fill=\"#41508a\"/><rect x=\"96\" y=\"104\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#7f95c9\"/><circle cx=\"222\" cy=\"96\" r=\"16\" fill=\"#f4cda8\"/><path d=\"M214 97 q4 4 7 0 M225 97 q4 4 7 0\" stroke=\"#2d2320\" stroke-width=\"2\" fill=\"none\"/>",
+  "sun": "<rect width=\"260\" height=\"160\" fill=\"#f3e6d2\"/><rect y=\"104\" width=\"260\" height=\"56\" fill=\"#dfc39a\"/><path d=\"M0 104 H260\" stroke=\"#c9aa7c\" stroke-width=\"3\"/><path d=\"M118 0 H204 L182 126 H44Z\" fill=\"#fff1b8\" opacity=\"0.65\"/><g transform=\"translate(112 122) scale(0.62)\"><ellipse rx=\"32\" ry=\"25\" fill=\"#fff3a6\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"22\" fill=\"#fff3a6\"/><circle cx=\"-47\" cy=\"13\" r=\"11\" fill=\"#fff3a6\"/><circle cx=\"-20\" cy=\"37\" r=\"11\" fill=\"#fff3a6\"/><g stroke=\"#fff3a6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"21\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"21\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"22\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"22\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"16\"/></g></g><g transform=\"translate(112 122) scale(0.62)\"><ellipse rx=\"27\" ry=\"20\" fill=\"#ffe27a\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"17\" fill=\"#ffe27a\"/><circle cx=\"-47\" cy=\"13\" r=\"6\" fill=\"#ffe27a\"/><circle cx=\"-20\" cy=\"37\" r=\"6\" fill=\"#ffe27a\"/><g stroke=\"#ffe27a\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"11\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"11\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"12\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"12\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"6\"/></g></g><rect x=\"196\" y=\"58\" width=\"50\" height=\"60\" rx=\"5\" fill=\"#b9825a\"/><path d=\"M196 78 h50 M196 98 h50\" stroke=\"#94633f\" stroke-width=\"3\"/>",
+  "patch": "<rect width=\"260\" height=\"160\" fill=\"#efe3cd\"/><path d=\"M0 40 H260 M0 80 H260 M0 120 H260 M80 0 V40 M190 40 V80 M60 80 V120 M200 120 V160\" stroke=\"#dccbac\" stroke-width=\"3\"/><g transform=\"translate(132 82) scale(1.05)\"><ellipse rx=\"32\" ry=\"25\" fill=\"#c49a6a\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"22\" fill=\"#c49a6a\"/><circle cx=\"-47\" cy=\"13\" r=\"11\" fill=\"#c49a6a\"/><circle cx=\"-20\" cy=\"37\" r=\"11\" fill=\"#c49a6a\"/><g stroke=\"#c49a6a\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"21\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"21\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"22\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"22\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"16\"/></g></g><g transform=\"translate(132 82) scale(1.05)\"><ellipse rx=\"27\" ry=\"20\" fill=\"#d9b283\" transform=\"rotate(-32)\"/><circle cx=\"-31\" cy=\"22\" r=\"17\" fill=\"#d9b283\"/><circle cx=\"-47\" cy=\"13\" r=\"6\" fill=\"#d9b283\"/><circle cx=\"-20\" cy=\"37\" r=\"6\" fill=\"#d9b283\"/><g stroke=\"#d9b283\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-10 -6 L-38 -20 L-58 -8\" stroke-width=\"11\"/><path d=\"M-6 14 L6 40 L-8 54\" stroke-width=\"11\"/><path d=\"M18 -14 L36 -34 L58 -30\" stroke-width=\"12\"/><path d=\"M20 0 L46 8 L54 28\" stroke-width=\"12\"/><path d=\"M14 -18 Q-6 -44 16 -56 Q30 -62 28 -48\" stroke-width=\"6\"/></g></g><g fill=\"#8a6a4c\"><circle cx=\"92\" cy=\"58\" r=\"3.500\"/><circle cx=\"180\" cy=\"50\" r=\"3.500\"/><circle cx=\"106\" cy=\"128\" r=\"3.500\"/><circle cx=\"187\" cy=\"108\" r=\"3.500\"/></g>"
+ }
+}
