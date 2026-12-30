@@ -55,6 +55,11 @@ button:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
+/* 夜里和结局的底色深，那一圈换成白的才看得见 */
+.night button:focus-visible,
+.ending button:focus-visible {
+  outline-color: #fff;
+}
 
 /* 每个画面都铺满手机屏，出现时淡入 */
 .screen {
@@ -75,6 +80,46 @@ button:focus-visible {
   font-weight: 600;
   background: var(--ink);
   color: #fff;
+}
+
+/* 宽屏上才有的两样：书右上角的小按钮，提示能按哪个键的小方块 */
+.corner {
+  position: absolute;
+  right: 3.6em;
+  top: 1em;
+  padding: 0.4em 1em;
+  border-radius: 99em;
+  background: #ffffff8c;
+  font-size: 1.375em;
+  font-weight: 600;
+}
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 1.8em;
+  height: 1.8em;
+  padding: 0 0.4em;
+  border: 0.1em solid currentColor;
+  border-bottom-width: 0.2em;
+  border-radius: 0.45em;
+  font: inherit;
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.75;
+}
+.main-button kbd {
+  margin: -0.4em 0 -0.4em 0.8em;
+  vertical-align: 0.1em;
+}
+/* 平板这类只用手指的，没有键可按，就不提示 */
+@media (hover: none) {
+  kbd {
+    display: none;
+  }
 }
 
 /* 画和脸是从内容文件里原样放进来的，里面用这几个名字让东西动起来，所以写成全局的 */

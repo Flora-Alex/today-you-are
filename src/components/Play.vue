@@ -1,11 +1,13 @@
 <script setup>
 // 玩：一张一张发卡，往左或往右选，直到这一天结束。
 // 规则都在 game.js，这里只管手指怎么拖、卡片怎么动、结果怎么显示。
+// 宽屏上换成一本书来摆，在 BookPlay.vue。这一天过到哪了都记在这里，所以玩到一半换摆法，进度不会丢。
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { startValues, findCard, applyChoice, bestMeter } from '../game.js'
 import Meters from './Meters.vue'
 import Face from './Face.vue'
 import Lines from './Lines.vue'
+import BookPlay from './BookPlay.vue'
 
 const props = defineProps({
   // 这一天的内容
@@ -14,6 +16,8 @@ const props = defineProps({
   world: { type: Object, required: true },
   // 要不要让第一张卡左右晃一下，提示能滑
   showHint: { type: Boolean, default: false },
+  // 是不是宽屏，要不要摆成一本书
+  book: { type: Boolean, default: false },
 })
 
 const emit = defineEmits([
@@ -28,6 +32,13 @@ const flags = ref({}) // 今天做过的、后面会找上门的事
 const step = ref(0) // 走到第几格
 const card = ref(null) // 手上这张卡
 const cardCount = ref(0) // 发过几张。每发一张加一，Vue 才知道该换一张新卡片上来
+
+// 这一天一共几张。有的格只有碰上前几天的事才发卡，没碰上的不算
+const total = computed(() => {
+  return props.day.cards.filter((cards) => {
+    return cards.some((one) => !one.if || props.world[one.if])
+  }).length
+})
 
 // ———— 画面上看得见的 ————
 const cardMotion = ref('') // 卡片在放哪段动画：in 发出来、hint 晃一下、back 弹回去、fly 飞走
@@ -105,7 +116,8 @@ function choose(side) {
   markHintSeen()
 
   const direction = side === 'L' ? -1 : 1
-  const far = deckBox.value.offsetWidth + 80
+  // 宽屏上没有卡片要飞，随便给个数：万一这时候窗口变窄，换上来的是一张已经飞走的卡片
+  const far = deckBox.value ? deckBox.value.offsetWidth + 80 : 400
   cardMotion.value = 'fly'
   cardTransform.value = `translate(${direction * far}px, 30px) rotate(${direction * 24}deg)`
   look.value = direction * 60
@@ -146,7 +158,12 @@ function next() {
 
 // 点按钮、按键盘来选。跳过结果的那一下点击，可能正好落在按钮上，所以刚跳过的一小会儿不算数。
 // 拖动不用拦：拖是新卡出来以后才开始的，不会是顺手带出来的
-function chooseByPress(side) {
+function chooseByPress(side, event) {
+  // 鼠标点过的按钮会一直占着键盘，下次按空格就成了又选它一次，所以点完就放开。
+  // detail 是连点了几下，用键盘按出来的是 0，那种不放开，不然 Tab 键又得从头走
+  if (event && event.detail > 0) {
+    event.currentTarget.blur()
+  }
   if (performance.now() < quietUntil) {
     return
   }
@@ -253,8 +270,21 @@ function leavePick() {
   look.value = 0
 }
 
-// ———— 键盘左右键 ————
+// 书上的两个选择：鼠标停上去、离开
+function hoverChoice(side) {
+  if (side) {
+    hoverPick(side)
+  } else {
+    leavePick()
+  }
+}
+
+// ———— 键盘：左右键选，空格或回车往下走 ————
 function onKey(event) {
+  // 和这几个键一起按的，是浏览器自己的快捷键
+  if (event.metaKey || event.ctrlKey || event.altKey) {
+    return
+  }
   let side = null
   if (event.key === 'ArrowLeft') {
     side = 'L'
@@ -262,10 +292,19 @@ function onKey(event) {
   if (event.key === 'ArrowRight') {
     side = 'R'
   }
-  if (!side) {
+  const isGo = event.key === ' ' || event.key === 'Enter'
+  if (!side && !isGo) {
+    return
+  }
+  // 还没选的时候，空格和回车留给 Tab 键走到的那个按钮
+  if (isGo && !afterSay) {
     return
   }
   event.preventDefault()
+  // 按着不放会一直发，只认第一下，不然一天一眨眼就过完了
+  if (event.repeat) {
+    return
+  }
   if (afterSay) {
     skipSay()
   } else {
@@ -286,7 +325,32 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <BookPlay
+    v-if="book"
+    :day="day"
+    :card="card"
+    :card-count="cardCount"
+    :total="total"
+    :values="values"
+    :moving="moving"
+    :look="look"
+    :lid="lidHeight"
+    :motion="cardMotion"
+    :transform="cardTransform"
+    :leaning="leaning"
+    :say-text="sayText"
+    :say-shown="sayShown"
+    @skip="skipSay"
+    @drag-start="startDrag"
+    @drag-move="moveDrag"
+    @drag-end="endDrag"
+    @motion-end="onCardAnimationEnd"
+    @pick="chooseByPress"
+    @hover="hoverChoice"
+  />
+
   <div
+    v-else
     class="play screen"
     :class="{ night: card && card.night }"
     aria-label="左右滑动卡片做决定，也可以按键盘左右键"
@@ -328,7 +392,7 @@ onUnmounted(() => {
         v-if="card"
         class="pick left"
         :class="{ on: leaning === 'L' }"
-        @click="chooseByPress('L')"
+        @click="chooseByPress('L', $event)"
         @pointerenter="hoverPick('L')"
         @pointerleave="leavePick"
       >
@@ -341,7 +405,7 @@ onUnmounted(() => {
         v-if="card"
         class="pick right"
         :class="{ on: leaning === 'R' }"
-        @click="chooseByPress('R')"
+        @click="chooseByPress('R', $event)"
         @pointerenter="hoverPick('R')"
         @pointerleave="leavePick"
       >

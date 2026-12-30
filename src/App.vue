@@ -1,7 +1,7 @@
 <script setup>
 // 总管：现在该显示哪个画面、玩的是哪一天、今天是第几天，进度存在哪。
 // 四个画面各自只管显示，要换画面、要改进度时发消息（emit）上来，都在这里办。
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { DAYS } from './days/index.js'
 import { loadSave, storeSave } from './save.js'
 import { todayKey, daysBetween, dateText } from './calendar.js'
@@ -10,6 +10,9 @@ import Cover from './components/Cover.vue'
 import Play from './components/Play.vue'
 import Ending from './components/Ending.vue'
 import Days from './components/Days.vue'
+import BookCover from './components/BookCover.vue'
+import BookEnding from './components/BookEnding.vue'
+import BookDays from './components/BookDays.vue'
 
 // ———— 进度 ————
 // 网址后面带 ?all 是试玩：所有天都开着，另存一份，不碰真正的进度
@@ -57,6 +60,17 @@ onMounted(() => {
   window.addEventListener('pageshow', checkDate)
   setInterval(checkDate, 30 * 1000)
 })
+
+// ———— 摆成手机还是摆成书 ————
+// 窗口够宽也够高，就摆成一本摊开的书；不然还是手机屏。
+// 800×480 是书上最小的字还看得清的大小。手机横过来不到 480 高，所以手机上永远不会变成书
+const roomy = window.matchMedia ? window.matchMedia('(min-width: 800px) and (min-height: 480px)') : null
+const isBook = ref(Boolean(roomy && roomy.matches))
+if (roomy) {
+  roomy.addEventListener('change', () => {
+    isBook.value = roomy.matches
+  })
+}
 
 // ———— 现在是哪个画面 ————
 const screen = ref('cover') // 'cover' 封面、'play' 玩、'ending' 结局、'days' 这几天
@@ -127,6 +141,41 @@ watch(todayIndex, (now, before) => {
   }
 })
 
+// ———— 键盘 ————
+// 封面和结局上，空格或回车就是按那个最显眼的按钮。玩的时候怎么按，在 Play.vue 里
+let shownAt = 0 // 这个画面是什么时候出来的
+watch(screen, () => {
+  shownAt = performance.now()
+})
+
+function onKey(event) {
+  if (event.key !== ' ' && event.key !== 'Enter') {
+    return
+  }
+  if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) {
+    return
+  }
+  // 用 Tab 键走到某个按钮上了，就让那个按钮自己响应
+  if (event.target instanceof Element && event.target.closest('button')) {
+    return
+  }
+  // 画面刚换上来的一小会儿不算，免得连按两下，结局还没看见就过去了
+  if (performance.now() - shownAt < 500) {
+    return
+  }
+  if (screen.value === 'cover') {
+    startPlay()
+  } else if (screen.value === 'ending') {
+    if (waiting.value) {
+      showCover(waiting.value.index)
+    } else {
+      showDays()
+    }
+  }
+}
+onMounted(() => window.addEventListener('keydown', onKey))
+onUnmounted(() => window.removeEventListener('keydown', onKey))
+
 // ———— 给各个画面准备的东西 ————
 // 前几天留下的事，玩的时候要用
 const world = computed(() => {
@@ -184,8 +233,9 @@ const cells = computed(() => {
 </script>
 
 <template>
-  <div class="phone" :style="{ '--sky-low': sky[0], '--sky-high': sky[1] }">
-    <Cover
+  <div :class="isBook ? 'desk' : 'phone'" :style="{ '--sky-low': sky[0], '--sky-high': sky[1] }">
+    <component
+      :is="isBook ? BookCover : Cover"
       v-if="screen === 'cover'"
       :day="day"
       :date="dateOf(dayIndex)"
@@ -203,12 +253,14 @@ const cells = computed(() => {
       :day="day"
       :world="world"
       :show-hint="!save.hintSeen"
+      :book="isBook"
       @sky="sky = $event.sky"
       @hint-seen="save.hintSeen = true"
       @done="onDone"
     />
 
-    <Ending
+    <component
+      :is="isBook ? BookEnding : Ending"
       v-else-if="screen === 'ending'"
       :day="day"
       :result="lastResult"
@@ -220,7 +272,8 @@ const cells = computed(() => {
       @play="showCover"
     />
 
-    <Days
+    <component
+      :is="isBook ? BookDays : Days"
       v-else
       :cells="cells"
       :trial="isTrial"
@@ -280,6 +333,29 @@ const cells = computed(() => {
     transform: translate(-50%, -50%);
     border-radius: 28px;
     box-shadow: 0 20px 60px #00000080;
+  }
+}
+
+/* 宽屏：天空铺满整个窗口，书在正中间 */
+.desk {
+  --w: 100vw;
+  --h: 100vh;
+  /* 一格。整个画面是 80 格宽、45 格高，窗口的宽和高哪个紧就照哪个来，所以书总是完整的 */
+  --e: min(var(--w) / 80, var(--h) / 45);
+
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  font-size: var(--e);
+  background: linear-gradient(180deg, var(--sky-high), var(--sky-low));
+  transition:
+    --sky-low 1.1s,
+    --sky-high 1.1s;
+}
+@supports (height: 100dvh) {
+  .desk {
+    --h: 100dvh;
   }
 }
 </style>

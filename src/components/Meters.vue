@@ -11,6 +11,8 @@ const props = defineProps({
   moving: { type: Object, default: null },
   // 夜里的卡片底色深，小点要换成白的
   night: { type: Boolean, default: false },
+  // 宽屏上不排成一行，竖着排成书边的四张标签
+  tabs: { type: Boolean, default: false },
 })
 
 // 小点只说“会动”和“动得多不多”，不说是加还是减，留一点悬念
@@ -24,7 +26,7 @@ function dotSize(key) {
 </script>
 
 <template>
-  <div class="meters" :class="{ night: night }">
+  <div class="meters" :class="{ night: night, tabs: tabs }">
     <div
       v-for="meter in meters"
       :key="meter.key"
@@ -105,5 +107,30 @@ function dotSize(key) {
 /* 夜里底色深，半透明的白底会发灰，字不好认，所以把白底调实一点 */
 .night .bar {
   background: #ffffffa6;
+}
+
+/* 书边的四张标签 */
+.tabs {
+  display: grid;
+  gap: 0.875em;
+  width: 6.5em;
+}
+.tabs .meter {
+  padding-top: 0;
+}
+.tabs .bar {
+  height: 7.25em;
+  border-radius: 0 1.25em 1.25em 0;
+  background: #fffaf2;
+  box-shadow: 0 0.4em 0.9em #0000001f;
+}
+.tabs .bar b {
+  font-size: 1.5625em;
+}
+.tabs .meter::before {
+  top: 0.75em;
+  z-index: 1;
+  font-size: 2em;
+  transform: translate(-50%, -50%);
 }
 </style>
